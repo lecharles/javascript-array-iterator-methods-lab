@@ -157,3 +157,44 @@ console.log('Exercise 2 correct result: ', [
     { first: 'Lise', last: 'Meitner' },
     { first: 'Hanna', last: 'Hammarström' },
 ]);
+
+/*
+Exercise 3: Array.prototype.sort()
+
+Sort the inventors by birth date in ascending order (from those born furthest in
+the past to those born most recently).
+*/
+
+let sortedByBirthYear = [];
+
+// Complete the exercise in the space below:
+sortedByBirthYear = inventors.sort((inventorA, inventorB) => inventorA.year - inventorB.year);
+// .sort() method sorts the elements of an array in place and returns the sorted array
+// we need to use a "compare function" to sort objects based on a specific property
+// here we are sorting based on the 'year' property of each inventor object
+// by subtracting the year of inventorB from inventorA, we ensure that the array is sorted in ascending order
+// if the result is negative, inventorA comes before inventorB
+// if the result is positive, inventorB comes before inventorA
+// if the result is zero, their order remains unchanged
+// and that's how we achieve sorting by birth year in ascending order, iterating through all inventor objects in the array
+// .sort() does allow to iterate through the array multiple times if necessary to ensure the correct order
+// this is functionality built-in into the .sort() method itself
+
+// Check your work:
+console.log('Exercise 3 my result: ', sortedByBirthYear);
+console.log('Exercise 3 correct result: ', [
+    { first: 'Nicolaus', last: 'Copernicus', year: 1473, passed: 1543 },
+    { first: 'Galileo', last: 'Galilei', year: 1564, passed: 1642 },
+    { first: 'Johannes', last: 'Kepler', year: 1571, passed: 1630 },
+    { first: 'Isaac', last: 'Newton', year: 1643, passed: 1727 },
+    { first: 'Ada', last: 'Lovelace', year: 1815, passed: 1852 },
+    { first: 'Hanna', last: 'Hammarström', year: 1829, passed: 1909 },
+    { first: 'Sarah E.', last: 'Goode', year: 1855, passed: 1905 },
+    { first: 'Max', last: 'Planck', year: 1858, passed: 1947 },
+    { first: 'Marie', last: 'Curie', year: 1867, passed: 1934 },
+    { first: 'Lise', last: 'Meitner', year: 1878, passed: 1968 },
+    { first: 'Albert', last: 'Einstein', year: 1879, passed: 1955 },
+    { first: 'Katherine', last: 'Blodgett', year: 1898, passed: 1979 },
+]);
+
+
