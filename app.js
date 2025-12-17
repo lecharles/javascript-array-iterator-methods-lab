@@ -415,5 +415,37 @@ commentById = comments.find(comment => comment.id === 823423);
 console.log('Exercise 8 my result: ', commentById);
 console.log('Exercise 8 correct result: ', { text: 'Super good', id: 823423 });
 
+/*
+Exercise 9: Array.prototype.findIndex()
+
+Determine the index of the comment that has a specific ID 123523 in an array 
+of comment objects.
+
+- Store the index in the variable 'idx'.
+*/
+
+let idx = null;
+
+// Complete the exercise in the space below:
+// let's look at the comments array first
+console.log('comments array ', comments);
+// we need to find the index of the comment with ID 123523
+idx = comments.findIndex(comment => comment.id === 123523);
+console.log('found index: ', idx);
+console.log('comment at found index: ', comments[idx]);
+// lets console log what's on comment.id at that index to verify
+console.log('comment id at found index: ', comments[idx].id);
+
+// .findIndex() method returns the index of the first element in the array that satisfies the provided testing function
+// here we are checking each comment object to see if the 'id' property matches the number 123523
+// once it finds a match, it returns the index of that comment object in the array and assigns it to the variable idx
+// what .findIndex() does is iterate through the array until it finds the first match, then stops further iteration
+// it returns the index of the first matching element it encounters
+// so the first match for the key 'id' with value 123523 is found and its index is returned
+
+// Check your work:
+console.log('Exercise 9 my result: ', idx);
+console.log('Exercise 9 correct result: ', 3);
+
 
 
