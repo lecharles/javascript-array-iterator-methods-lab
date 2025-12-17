@@ -447,5 +447,43 @@ console.log('comment id at found index: ', comments[idx].id);
 console.log('Exercise 9 my result: ', idx);
 console.log('Exercise 9 correct result: ', 3);
 
+// javascript code to write below the h1 in the index.html file
+const h1 = document.querySelector('h1');
+const p = document.createElement('p');
+p.textContent = 'All exercises completed! Check the console for results.';
+h1.insertAdjacentElement('afterend', p);    
+
+// let's "write" into the whole page using javascript
+// let's add many other tags and content about javascript array iterator methods lab
+const body = document.querySelector('body');
+
+const intro = document.createElement('div');
+intro.innerHTML = `
+<h2>JavaScript Array Iterator Methods Lab</h2>
+<p>This lab demonstrates the use of various JavaScript array iterator methods including filter, map, sort, find, some, every, and findIndex.</p>
+`;
+body.appendChild(intro);
+
+const methodsList = document.createElement('div');
+methodsList.innerHTML = `
+<h3>Array Iterator Methods Used:</h3>
+<ul>
+    <li><strong>filter()</strong>: Creates a new array with all elements that pass the test implemented by the provided function.</li>
+    <li><strong>map()</strong>: Creates a new array populated with the results of calling a provided function on every element in the calling array.</li>
+    <li><strong>sort()</strong>: Sorts the elements of an array in place and returns the sorted array.</li>
+    <li><strong>find()</strong>: Returns the value of the first element in the provided array that satisfies the provided testing function.</li>
+    <li><strong>some()</strong>: Tests whether at least one element in the array passes the test implemented by the provided function.</li>
+    <li><strong>every()</strong>: Tests whether all elements in the array pass the test implemented by the provided function.</li>
+    <li><strong>findIndex()</strong>: Returns the index of the first element in the array that satisfies the provided testing function.</li>
+</ul>
+`;
+body.appendChild(methodsList);
+
+const conclusion = document.createElement('div');
+conclusion.innerHTML = `
+<h3>Conclusion</h3>
+<p>This lab provided hands-on experience with essential JavaScript array iterator methods, enhancing understanding of how to manipulate and analyze arrays effectively.</p>
+`;
+body.appendChild(conclusion);
 
 
