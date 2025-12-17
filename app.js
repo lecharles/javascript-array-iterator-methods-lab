@@ -317,4 +317,36 @@ console.log('Exercise 5 correct result: ', [
     'William Blake',
 ]);
 
+/*
+Exercise 6: Array.prototype.some()
+
+Determine if there is at least one person in the devs array who is 18 years 
+old or older.
+
+- You have an array of people with their respective ages.
+- Use the Array.prototype.some() method to check if any person in the array is 
+  18 years old or older.
+- Store the result (true or false) in the variable 'isAdultPresent'. 
+*/
+
+let isAdultPresent = null;
+
+// Complete the exercise in the space below:
+isAdultPresent = devs.some(dev => {
+    const currentYear = new Date().getFullYear(); // getting the current year using the Date object
+    // the Date object is a built-in object in JavaScript that provides methods for working with dates and times
+    // new Date() creates a new Date object representing the current date and time
+    // .getFullYear() method retrieves the four-digit year from the Date object
+    const age = currentYear - dev.year; // we need to calculate each developer's age by subtracting their birth year from the current year
+    // .some iterates through the devs array and applies the provided function to each element
+    // now that we have the age calculated for each developer, we can check if they are 18 or older
+    return age >= 18; // and if this condition is true for any developer, .some() will return true
+});
+// .some() method tests whether at least one element in the array passes the test implemented by the provided function
+
+// Check your work:
+console.log('Exercise 6 my result: ', isAdultPresent);
+console.log('Exercise 6 correct result: ', true);
+
+
 
