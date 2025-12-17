@@ -348,5 +348,43 @@ isAdultPresent = devs.some(dev => {
 console.log('Exercise 6 my result: ', isAdultPresent);
 console.log('Exercise 6 correct result: ', true);
 
+/*
+Exercise 7: Array.prototype.every()
+
+Use Array.prototype.every() to determine if every person in the devs array is 
+19 years old or older.
+
+- You have an array of individuals, each with their year of birth represented
+  by the 'year' property.
+- Use the Array.prototype.every() method to verify if every individual in the
+  array is at least 19 years old.
+- Store the result (true or false) in the variable 'isEveryone19OrOlder'.
+*/
+
+let isEveryone19OrOlder = null;
+
+// Complete the exercise in the space below:
+// let's start by looking at the devs array
+console.log(devs);
+// we need to calculate the age of each developer by subtracting their birth year from the current year
+// then we need to check if each developer is 19 or older
+// if all developers are 19 or older, we return true, otherwise false
+// let's reuse the currentYear calculation from the previous exercise
+const currentYear = new Date().getFullYear(); // getting the current year using the Date object
+isEveryone19OrOlder = devs.every(dev => {
+    const age = currentYear - dev.year; // calculating each developer's age
+    return age >= 19; // checking if the developer is 19 or older
+});
+// .every() method tests whether all elements in the array pass the test implemented by the provided function
+// it iterates through the devs array and applies the provided function to each element
+// if all developers satisfy the condition of being 19 or older, .every() returns true
+// if any developer does not satisfy the condition, .every() returns false
+// because Wes was born in 2015, he is not 19 or older, hence the result will be false
+
+// Check your work:
+console.log('Exercise 7 my result: ', isEveryone19OrOlder);
+console.log('Exercise 7 correct result: ', false);
+
+
 
 
