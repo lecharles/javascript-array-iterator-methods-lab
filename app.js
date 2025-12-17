@@ -197,4 +197,36 @@ console.log('Exercise 3 correct result: ', [
     { first: 'Katherine', last: 'Blodgett', year: 1898, passed: 1979 },
 ]);
 
+/* 
+Exercise 4: Array.prototype.find()
+
+Use Array.prototype.find() to identify the inventor with the first name 'Ada' 
+from an array of inventor objects
+
+- You have an array of objects, each representing an inventor with various 
+  properties including their first name.
+- Utilize the Array.prototype.find() method to locate the object for the 
+  inventor with the first name 'Ada'.
+- Assign the found inventor object to the variable inventorNamedAda
+*/
+
+let inventorNamedAda = {};
+
+// Complete the exercise in the space below:
+inventorNamedAda = inventors.find(inventor => inventor.first === 'Ada');
+// .find() method returns the value of the first element in the provided array that satisfies the provided testing function
+// here we are checking each inventor object to see if the 'first' property matches the string 'Ada'
+// once it finds a match, it returns that inventor object and assigns it to the variable inventorNamedAda
+// what .find() does is iterate through the array until it finds the first match, then stops further iteration
+// it returns the first matching element it encounters, in this case the element is a complete inventor object
+// so the first match for the key 'first' with value 'Ada' is found and returned
+
+// Check your work:
+console.log('Exercise 4 my result: ', inventorNamedAda);
+console.log('Exercise 4 correct result: ', {
+    first: 'Ada',
+    last: 'Lovelace',
+    year: 1815,
+    passed: 1852,
+});
 
