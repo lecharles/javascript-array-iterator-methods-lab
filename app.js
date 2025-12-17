@@ -385,6 +385,35 @@ isEveryone19OrOlder = devs.every(dev => {
 console.log('Exercise 7 my result: ', isEveryone19OrOlder);
 console.log('Exercise 7 correct result: ', false);
 
+/*
+Exercise 8: Array.prototype.find()
+
+Use Array.prototype.find() to identify and retrieve the comment object with 
+a specific ID 823423 from an array of comment objects.
+
+- Assign the found comment object to the variable 'commentById'.
+*/
+
+let commentById = {};
+
+// Complete the exercise in the space below:
+// let's look at the comments array first
+console.log('comments array ', comments);
+// let's first identify the comment with ID 823423
+commentById = comments.find(comment => comment.id === 823423);
+// .find() method returns the value of the first element in the provided array that satisfies the provided testing function
+// here we are checking each comment object to see if the 'id' property matches the number 823423
+// once it finds a match, it returns that comment object and assigns it to the variable commentById
+// what .find() does is iterate through the array until it finds the first match, then stops further iteration
+// it returns the first matching element it encounters, in this case the element is a complete comment object
+// so the first match for the key 'id' with value 823423 is found and returned
+
+// now, commentById should contain the comment object with ID 823423
+// so commentById should be { text: 'Super good', id: 823423 }
+
+// Check your work:
+console.log('Exercise 8 my result: ', commentById);
+console.log('Exercise 8 correct result: ', { text: 'Super good', id: 823423 });
 
 
 
