@@ -230,3 +230,91 @@ console.log('Exercise 4 correct result: ', {
     passed: 1852,
 });
 
+/*
+Exercise 5: Array.prototype.map()
+
+Use the Array.prototype.map() method to reformat each name in the 'people' 
+array. The goal is to convert names from "Last, First" format to "First Last" 
+format.
+
+Hint: Use the String.prototype.split() method to separate the first and last 
+      names. You can split the string using ', ' as the separator.
+      After splitting the names, rearrange them to the "First Last" format.
+*/
+
+let firstLast = [];
+
+// Complete the exercise in the space below:
+// lets look at the people array first by console logging it
+console.log(people);
+// first we need to split each name string into an array of [last, first]
+// then we need to rearrange the order to [first, last]
+// finally we need to join the array back into a string with a space in between first and last name
+
+firstLast = people.map(fullNameLastCommaFirst => {
+    const [last, first] = fullNameLastCommaFirst.split(', '); // splitting each name string into an array of [last, first]
+    // why using const [last, first] ?
+    // because we are using array destructuring to directly assign the split values to variables last and first
+    // so const [last, first] is a variable declaration that assigns the first element of the split array to last and the second element to first
+    // const [last, first] is a variable declaration of an "array variable" where the first element is assigment to "last" variable 
+    // and the second element is assignment to "first" variable
+    // it works because the split method returns an array with two elements: [last, first]
+    // split also iterates through the people array to perform the split operation on each name string
+    // when it arrives at each name string, it splits it into an array of two elements based on the ', ' separator
+    // each element is stored in the respective variable last and first, 
+    // and at every iteration of the map method, we get the last and first names separated
+    // that's how we "fill up" the last and first variables at each iteration of the map method
+    // const [last, first] is a temporary assignment for each iteration of the map method
+    // once we have splitted the whole list of fullNameLastCommaFirst strings into last and first variables
+    // we can then rearrange them into "First Last" format, this "return" statement is executed at each iteration of the map method
+    // so for each fullNameLastCommaFirst string, we get a corresponding "First Last" string returned
+    // which matches the dimension of the original people array
+    return `${first} ${last}`; // rearranging to "First Last" format using template literals
+});
+
+// Check your work:
+console.log('Exercise 5 my result: ', firstLast);
+console.log('Exercise 5 correct result: ', [
+    'Carl Becker',
+    'Samuel Beckett',
+    'Mick Beddoes',
+    'Henry Beecher',
+    'Ludwig Beethoven',
+    'Menachem Begin',
+    'Hilaire Belloc',
+    'Saul Bellow',
+    'Robert Benchley',
+    'Peter Benenson',
+    'David Ben-Gurion',
+    'Walter Benjamin',
+    'Tony Benn',
+    'Chester Bennington',
+    'Leana Benson',
+    'Silas Bent',
+    'Lloyd Bentsen',
+    'Ric Berger',
+    'Ingmar Bergman',
+    'Luciano Berio',
+    'Milton Berle',
+    'Irving Berlin',
+    'Eric Berne',
+    'Sandra Bernhard',
+    'Yogi Berra',
+    'Halle Berry',
+    'Wendell Berry',
+    'Erin Bethea',
+    'Aneurin Bevan',
+    'Ken Bevel',
+    'Joseph Biden',
+    'Ambrose Bierce',
+    'Steve Biko',
+    'Josh Billings',
+    'Frank Biondo',
+    'Augustine Birrell',
+    'Elk Black',
+    'Robert Blair',
+    'Tony Blair',
+    'William Blake',
+]);
+
+
